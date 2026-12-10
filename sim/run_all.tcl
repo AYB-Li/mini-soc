@@ -11,8 +11,9 @@ set OUT  [file join $ROOT sim out]
 file mkdir $OUT
 
 # ---------- 源码分组 ----------
-set SRC_APB_REGS {rtl/common/apb_regs.v}
+set SRC_UART_REGS {rtl/peripherals/uart/uart_regs.v}
 set SRC_FIFO     {rtl/common/FIFO.v}
+set SRC_ASYNC_FIFO {rtl/common/async_fifo.v}
 set SRC_UART     {rtl/peripherals/uart/UART.v rtl/peripherals/uart/UART_tx.v rtl/peripherals/uart/UART_RX.v}
 set SRC_UART_APB {rtl/peripherals/uart/uart_apb.v}
 set SRC_SPI_M    {rtl/peripherals/spi/spi_master.v}
@@ -29,12 +30,16 @@ set SRC_SOC      {rtl/soc/miniSoc.v}
 # ---------- 回归列表：{top 顶层名} {tb 文件} {依赖源码...} ----------
 # 注意：源码分组用 concat 摊平成一维列表，lassign 只会把第 3 个元素给 srcs
 set TESTS [list \
-    [list tb_apb_regs    tb/common/tb_apb_regs.v \
-        [concat $SRC_APB_REGS]] \
+    [list tb_FIFO        tb/common/tb_FIFO.v \
+        [concat $SRC_FIFO]] \
+    [list tb_async_fifo  tb/common/tb_async_fifo.sv \
+        [concat $SRC_ASYNC_FIFO]] \
+    [list tb_uart_regs   tb/peripherals/uart/tb_uart_regs.v \
+        [concat $SRC_UART_REGS]] \
     [list tb_UART        tb/peripherals/uart/tb_UART.v \
         [concat $SRC_UART]] \
     [list tb_uart_apb    tb/peripherals/uart/tb_uart_apb.v \
-        [concat $SRC_UART $SRC_UART_APB $SRC_APB_REGS $SRC_FIFO]] \
+        [concat $SRC_UART $SRC_UART_APB $SRC_UART_REGS $SRC_FIFO]] \
     [list tb_spi_master  tb/peripherals/spi/tb_spi_master.v \
         [concat $SRC_SPI_M]] \
     [list tb_spi_slave   tb/peripherals/spi/tb_spi_slave.v \
@@ -49,7 +54,7 @@ set TESTS [list \
         [concat $SRC_DECODER]] \
     [list tb_mini_soc    tb/soc/tb_minisoc.v \
         [concat $SRC_SOC $SRC_DECODER \
-                $SRC_UART $SRC_UART_APB $SRC_APB_REGS $SRC_FIFO \
+                $SRC_UART $SRC_UART_APB $SRC_UART_REGS $SRC_FIFO \
                 $SRC_SPI_M $SRC_SPI_S $SRC_SPI_REGS $SRC_SPI_APB \
                 $SRC_I2C_M $SRC_I2C_S $SRC_I2C_REGS $SRC_I2C_APB]] \
 ]

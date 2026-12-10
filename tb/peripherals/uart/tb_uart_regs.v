@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module tb_apb_regs;
+module tb_uart_regs;
 
 logic clk = 0, rst_n = 0;
 logic psel = 0, penable = 0, pwrite = 0;
@@ -20,7 +20,7 @@ logic [7:0]  fifo_rd_data;
 
 always #5 clk = ~clk;
 
-apb_regs #(.DEFAULT_DIV(160)) u_dut (.*);
+uart_regs #(.DEFAULT_DIV(160)) u_dut (.*);
 
 // ---------- tb 内置 FIFO 行为模型：响应 rd_en ----------
 logic [7:0] mem [0:15];
@@ -77,7 +77,7 @@ end
 
 initial begin
     logic [31:0] rd;
-    $display("=== TB_APB_REGS V1 ===");
+    $display("=== TB_UART_REGS V1 ===");
     #25; @(negedge clk) rst_n = 1; #100;
 
     // 1 复位值

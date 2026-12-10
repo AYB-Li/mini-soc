@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module apb_regs #(
+module uart_regs #(
     parameter DEFAULT_DIV = 160
 )(
     input  wire        clk,

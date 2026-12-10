@@ -69,7 +69,7 @@ FIFO #(
     .empty   (fifo_empty)
 );
 
-apb_regs u_regs (
+uart_regs u_regs (
     .clk          (clk),
     .rst_n        (rst_n),
     .psel         (psel),

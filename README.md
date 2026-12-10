@@ -37,9 +37,9 @@
 
 | 模块 | 关键特性 | tb | 状态 |
 |---|---|---|---|
-| `rtl/common/apb_regs` | APB 寄存器块，标志读清延后一拍 | tb_apb_regs（11 组） | ✅ 已验证 |
-| `rtl/common/FIFO` | 同步 FIFO，uart_apb 接收队列 | 随 tb_uart_apb 间接验证 | ✅ 已验证 |
-| `rtl/common/async_fifo` | 格雷码跨时钟域 FIFO | 无 | 🚧 未验证 |
+| `rtl/common/FIFO` | 同步 FIFO，uart_apb 接收队列 | tb_FIFO | ✅ 已验证 |
+| `rtl/common/async_fifo` | 格雷码跨时钟域 FIFO，异频读写 | tb_async_fifo（276 次传输） | ✅ 已验证 |
+| `rtl/peripherals/uart/uart_regs` | UART 的 APB 寄存器块，标志读清延后一拍 | tb_uart_regs（11 组） | ✅ 已验证 |
 | `rtl/peripherals/uart/UART_tx` `UART_RX` `UART` | 8N1，RX 16 倍过采样，帧错误检测 | tb_UART（256 字节回环） | ✅ 已验证 |
 | `rtl/peripherals/uart/uart_apb` | 寄存器 + UART + FIFO 完整外设 | tb_uart_apb（9 组，264 字节） | ✅ 已验证 |
 | `rtl/peripherals/spi/spi_master` | Mode 0，MSB 先出，分频可配 | tb_spi_master（6 组，263 帧） | ✅ 已验证 |
@@ -66,7 +66,7 @@
 vivado -mode batch -source sim/run_all.tcl
 ```
 
-脚本依次编译并运行全部 10 个 testbench，逐个打印 `ALL PASSED` / `FAILED`，最后给出汇总表；日志在 `sim/out/<top>/`。波形截图在 [docs/waveforms](docs/waveforms)。
+脚本依次编译并运行全部 12 个 testbench，逐个打印 `ALL PASSED` / `FAILED`，最后给出汇总表；日志在 `sim/out/<top>/`。波形截图在 [docs/waveforms](docs/waveforms)。
 
 ## 目录结构
 
@@ -77,7 +77,7 @@ mini-soc/
 │   ├── architecture.md     地址空间、寄存器位域、层次约定
 │   └── waveforms/          各模块仿真波形截图
 ├── rtl/
-│   ├── common/             基础件：apb_regs、FIFO、async_fifo
+│   ├── common/             基础件：FIFO、async_fifo
 │   ├── peripherals/        uart / spi / i2c（协议核心 + 寄存器 + 封装）
 │   └── soc/                apb_decoder、miniSoc
 ├── tb/                     与 rtl 镜像对应的 testbench

@@ -7,6 +7,7 @@ soc/        miniSoc        SoC 顶层：译码器 + 三个外设，I2C 开漏落
             apb_decoder    APB 地址译码、prdata/pready 回收
 peripherals/
   uart/     uart_apb       寄存器层 + 协议核心 + FIFO 的完整外设
+            uart_regs      UART 的 APB 寄存器块
             UART           UART_tx + UART_RX 收发核心
   spi/      spi_apb        spi_regs + spi_master
             spi_regs       APB 寄存器接口
@@ -14,8 +15,7 @@ peripherals/
   i2c/      i2c_apb        i2c_regs + i2c_master
             i2c_regs       APB 寄存器接口
             i2c_master     I2C 主机（另带 i2c_slave 供 tb 作响应方）
-common/     apb_regs       UART 用的 APB 寄存器块
-            FIFO           同步 FIFO（uart_apb 接收队列）
+common/     FIFO           同步 FIFO（uart_apb 接收队列）
             async_fifo     格雷码跨时钟域 FIFO（暂未接入 SoC）
 ```
 
@@ -39,7 +39,7 @@ common/     apb_regs       UART 用的 APB 寄存器块
 
 ## 寄存器位域
 
-### UART（基址 0x000，apb_regs）
+### UART（基址 0x000，uart_regs）
 
 | 偏移 | 名称 | 读写 | 位域 |
 |---|---|---|---|
@@ -96,5 +96,5 @@ I2C 事务流程：写 CTRL → 写 TXDATA → 等 busy 归零 → 读事务读 
 2. I2C 从机不拉伸时钟；主机侧可检测拉伸并超时
 3. UART BAUD 必须是 16 的整数倍
 4. uart_apb 的接收队列固定为 16×8，溢出只记标志不丢数据保护
-5. `async_fifo` 尚未接入 SoC，也没有 testbench
+5. `async_fifo` 尚未接入 SoC
 6. 无 CPU，APB 主机由 testbench 扮演
