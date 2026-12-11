@@ -1,0 +1,12 @@
+# 默认按文本处理
+* text=auto
+
+# 源码与文档固定 LF，避免在 Windows 上检出成 CRLF
+*.v   text eol=lf
+*.sv  text eol=lf
+*.tcl text eol=lf
+*.md  text eol=lf
+.gitattributes text eol=lf
+
+# 二进制文件不做换行转换
+*.png binary
